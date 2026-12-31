@@ -8,18 +8,23 @@ PyQt6 kullanılarak geliştirilmiş, Ultralytics YOLO modellerini arayüz üzeri
 - **Otomatik Veriseti Hazırlama:** Ham görsellerinizi ve etiketlerinizi belirlenen oranlarda (`Train / Val / Test`) otomatik olarak böler ve gerekli `yaml` yapılandırmasını oluşturur.
 - **Arka Plan İş Parçacığı (Multi-threading):** Eğitim sürerken arayüzün donmasını engeller ve logları anlık olarak ekrana yazdırır.
 
+[⬇️ Windows için indir](https://github.com/Bybrtlu/Computer-Vision/releases/latest/download/YOLOPanel-windows-cpu.zip)
+
 ## ⚙️ Gereksinimler
 Projeyi çalıştırabilmek için aşağıdaki Python kütüphanelerinin yüklü olması gerekmektedir:
 
 ```bash
 pip install ultralytics PyQt6 pyyaml
+```
 
-🖥️ Kullanım
+## 🖥️ Kullanım
 
 Uygulamayı başlatın:
     
 
-python dosya_adi.py
+```bash
+python cvtrainingproject.py
+```
 
 Arayüzden eğitmek istediğiniz Model Versiyonunu (örn: yolo26), Model Boyutunu (n, s, m, l, x) ve Görevi (Detection, Segmentation vb.) seçin.
 
@@ -31,5 +36,3 @@ Seçtiğiniz dosya içerisinde classes.txt dosyanız da bulunmalıdır. Örnek c
 "Veriseti Hazırla ve Eğitimi Başlat" butonuna basarak işlemi başlatın.
 
 Not: Uygulama işlevsel olarak sorunsuz çalışmaktadır, ancak görsel arayüzü geliştirilmeye ve güncellenmeye devam edecektir.
-
-[⬇️ Windows için indir](https://github.com/Bybrtlu/Computer-Vision/releases/latest/download/YOLOPanel-windows-cpu.zip)
