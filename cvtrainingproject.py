@@ -2,7 +2,9 @@ import sys
 import os
 import random
 import shutil
+import multiprocessing
 import yaml
+import torch
 from PyQt6.QtWidgets import (QApplication, QMainWindow, QWidget, QVBoxLayout,
                              QHBoxLayout, QLabel, QComboBox, QLineEdit,
                              QPushButton, QProgressBar, QTextEdit, QFileDialog, QSpinBox)
@@ -30,11 +32,13 @@ class TrainingThread(QThread):
                 imgsz=self.params['imgsz'],
                 batch=self.params['batch'],
                 patience=self.params['patience'],
+                project=os.path.abspath("runs"),
                 device=self.params['device']
             )
             self.finished_signal.emit(results)
         except Exception as e:
             self.log_signal.emit(f"Eğitim Hatası: {str(e)}")
+            self.finished_signal.emit(None)
 
 
 class YOLOInterface(QMainWindow):
@@ -62,7 +66,7 @@ class YOLOInterface(QMainWindow):
         self.combo_task.addItems(["Detection", "Segmentation", "Classification", "Pose"])
 
         self.combo_device = QComboBox()
-        self.combo_device.addItems(["0 (GPU)", "CPU"])
+        self.combo_device.addItems(["0 (GPU)", "CPU"] if torch.cuda.is_available() else ["CPU"])
 
         h_model.addWidget(QLabel("Versiyon:"))
         h_model.addWidget(self.combo_ver)
@@ -178,6 +182,9 @@ class YOLOInterface(QMainWindow):
         if os.path.exists(classes_path):
             with open(classes_path, "r", encoding="utf-8") as f:
                 class_list = [line.strip() for line in f.readlines() if line.strip()]
+            # "0 İnsan" biçimindeki satırlarda baştaki numarayı at
+            class_list = [p[1] if len(p := c.split(maxsplit=1)) == 2 and p[0].isdigit() else c
+                          for c in class_list]
             class_dict = {i: name for i, name in enumerate(class_list)}
         else:
             class_dict = {0: "object"}
@@ -243,11 +250,18 @@ class YOLOInterface(QMainWindow):
         self.thread.start()
 
     def training_finished(self, results):
-        self.log_output.append(f"\n[BİTTİ] Sonuçlar şuraya kaydedildi: {results.save_dir}")
         self.btn_start.setEnabled(True)
+        if results is None:
+            return
+        self.log_output.append(f"\n[BİTTİ] Sonuçlar şuraya kaydedildi: {results.save_dir}")
 
 
 if __name__ == "__main__":
+    # .exe içinde eğitim alt süreçlerinin yeni pencere açmasını engeller
+    multiprocessing.freeze_support()
+    # .exe çalışırken modeller ve sonuçlar programın yanındaki klasöre yazılsın
+    if getattr(sys, "frozen", False):
+        os.chdir(os.path.dirname(sys.executable))
     app = QApplication(sys.argv)
     window = YOLOInterface()
     window.show()
