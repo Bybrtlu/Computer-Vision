@@ -1,38 +1,32 @@
-# YOLO Multi-Task Eğitim Paneli
+**English** | [Türkçe](README.tr.md)
 
-PyQt6 kullanılarak geliştirilmiş, Ultralytics YOLO modellerini arayüz üzerinden kolayca eğitmenizi sağlayan masaüstü uygulaması.
+# YOLO Multi-Task Training Panel
 
-## 🚀 Özellikler
-- **Çoklu Sürüm Desteği:** YOLOv8, YOLOv9, YOLOv10, YOLOv11 ve YOLOv26 modellerini destekler.
-- **Çoklu Görev (Multi-Task):** Detection (Nesne Tespiti), Segmentation (Segmentasyon), Classification (Sınıflandırma) ve Pose (Poz Tahmini) modları.
-- **Otomatik Veriseti Hazırlama:** Ham görsellerinizi ve etiketlerinizi belirlenen oranlarda (`Train / Val / Test`) otomatik olarak böler ve gerekli `yaml` yapılandırmasını oluşturur.
-- **Arka Plan İş Parçacığı (Multi-threading):** Eğitim sürerken arayüzün donmasını engeller ve logları anlık olarak ekrana yazdırır.
+A desktop application built with PyQt6 that lets you train Ultralytics YOLO models through a graphical interface.
 
-[⬇️ Windows için indir](https://github.com/Bybrtlu/Computer-Vision/releases/latest/download/YOLOPanel-windows-cpu.zip)
+[⬇️ Download for Windows](https://github.com/Bybrtlu/Computer-Vision/releases/latest/download/YOLOPanel-windows-cpu.zip)
 
-## ⚙️ Gereksinimler
-Projeyi çalıştırabilmek için aşağıdaki Python kütüphanelerinin yüklü olması gerekmektedir:
+Unzip the file and run `YOLOPanel.exe`. No Python installation is needed. This build trains on CPU only.
 
+> The application interface is currently in Turkish.
+
+## 🚀 Features
+- **Multiple versions:** YOLOv8, YOLOv9, YOLOv10, YOLO11 and YOLO26 (not every size and task exists for every version).
+- **Tasks:** Object detection and segmentation.
+- **Automatic dataset preparation:** Splits your images and labels into `Train / Val / Test` sets and creates the `yaml` config file.
+- **Background training:** The interface stays responsive. Training progress is shown in the console window.
+
+## ⚙️ Running from source
 ```bash
 pip install ultralytics PyQt6 pyyaml
-```
-
-## 🖥️ Kullanım
-
-Uygulamayı başlatın:
-    
-
-```bash
 python cvtrainingproject.py
 ```
 
-Arayüzden eğitmek istediğiniz Model Versiyonunu (örn: yolo26), Model Boyutunu (n, s, m, l, x) ve Görevi (Detection, Segmentation vb.) seçin.
+## 🖥️ Usage
+1. Select the model version, size (n, s, m, l, x), task and device.
+2. Set the epochs, image size and batch size.
+3. Select the folder with your images and labels. It must also contain `classes.txt` (see the example in this repository).
+4. Click **"Veriseti Hazırla ve Eğitimi Başlat"** (Prepare Dataset and Start Training).
 
-Hiperparametreleri (Epochs, Görüntü Boyutu, Batch) ihtiyacınıza göre ayarlayın.
-
-Veriseti bölümünden ham verilerinizin bulunduğu klasörü seçin.
-Seçtiğiniz dosya içerisinde classes.txt dosyanız da bulunmalıdır. Örnek classes.txt dosyasını aynı repository içerisinde bulabilirsiniz.
-
-"Veriseti Hazırla ve Eğitimi Başlat" butonuna basarak işlemi başlatın.
-
-Not: Uygulama işlevsel olarak sorunsuz çalışmaktadır, ancak görsel arayüzü geliştirilmeye ve güncellenmeye devam edecektir.
+## 📄 License
+[AGPL-3.0](LICENSE)
