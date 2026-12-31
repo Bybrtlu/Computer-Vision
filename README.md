@@ -31,3 +31,5 @@ Seçtiğiniz dosya içerisinde classes.txt dosyanız da bulunmalıdır. Örnek c
 "Veriseti Hazırla ve Eğitimi Başlat" butonuna basarak işlemi başlatın.
 
 Not: Uygulama işlevsel olarak sorunsuz çalışmaktadır, ancak görsel arayüzü geliştirilmeye ve güncellenmeye devam edecektir.
+
+[⬇️ Windows için indir](https://github.com/Bybrtlu/Computer-Vision/releases/latest/download/YOLOPanel-windows-cpu.zip)
